@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem;
+  --space-12: 3rem; --space-16: 4rem;
+  --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem; --radius-full: 9999px;
+  --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  min-height: 100dvh;
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+}
+
+body.light {
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f0ec;
+  --color-border: rgba(40,37,29,0.12);
+  --color-text: #28251d;
+  --color-text-muted: #7a7974;
+  --color-primary: #01696f;
+  --color-primary-hover: #0c4e54;
+  --color-primary-text: #ffffff;
+  --color-tag-bg: #cedcd8;
+  --color-tag-text: #0f3638;
+  --shadow: 0 4px 16px rgba(40,37,29,0.08);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body.dark {
+  --color-bg: #111110;
+  --color-surface: #1c1b19;
+  --color-surface-2: #242321;
+  --color-border: rgba(255,255,255,0.08);
+  --color-text: #e8e6e1;
+  --color-text-muted: #888783;
+  --color-primary: #4f98a3;
+  --color-primary-hover: #227f8b;
+  --color-primary-text: #ffffff;
+  --color-tag-bg: #313b3b;
+  --color-tag-text: #9ecdd2;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+button { cursor: pointer; background: none; border: none; font: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-md); }
